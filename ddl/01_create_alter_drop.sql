@@ -1,9 +1,20 @@
 -- ============================================================
--- DDL — CREATE, ALTER, DROP
+-- DDL: CREATE, ALTER, DROP
 -- ============================================================
 -- Data Definition Language defines the structure of your
--- database: creating tables, modifying columns, removing objects.
+-- database: creating tables, modifying columns, removing
+-- objects. DDL operates on the schema, not the data.
 -- ============================================================
+
+-- ============================================================
+-- CREATE DATABASE
+-- ============================================================
+
+-- CREATE DATABASE some_database;
+-- CREATE DATABASE IF NOT EXISTS some_database;
+
+-- IF NOT EXISTS prevents errors when the database already exists.
+-- USE some_database;  -- switch to it
 
 -- ============================================================
 -- CREATE TABLE
@@ -13,9 +24,11 @@
 -- CREATE TABLE table_name (
 --     column_name DATA_TYPE CONSTRAINTS,
 --     ...
+--     PRIMARY KEY (column_name),
+--     FOREIGN KEY (column_name) REFERENCES other_table(pk_column)
 -- );
 
--- Example with all common constraint types:
+-- Example with common constraint types.
 CREATE TABLE IF NOT EXISTS departments (
     dept_id      INT PRIMARY KEY AUTO_INCREMENT,
     dept_name    VARCHAR(50) NOT NULL UNIQUE,
@@ -24,52 +37,81 @@ CREATE TABLE IF NOT EXISTS departments (
 );
 
 -- ============================================================
--- Foreign Keys — Linking Tables
+-- Primary Keys
 -- ============================================================
 
--- Foreign keys enforce referential integrity:
--- you cannot insert a booking for a session that doesn't exist.
+-- A PRIMARY KEY uniquely identifies each row.
+-- It is a combination of NOT NULL and UNIQUE.
+-- A table can only have one primary key.
+
+-- A primary key can span multiple columns (composite key).
+-- Use a composite key when no single column is unique on its own.
+
+-- Example: an enrolment table where the same delegate can
+-- attend the same course on different dates, but not twice
+-- on the same date.
+--
+-- CREATE TABLE enrolments (
+--     delegate_id INT NOT NULL,
+--     course_id   INT NOT NULL,
+--     enrol_date  DATE NOT NULL,
+--     PRIMARY KEY (delegate_id, course_id, enrol_date),
+--     FOREIGN KEY (delegate_id) REFERENCES delegates(delegate_id),
+--     FOREIGN KEY (course_id)   REFERENCES courses(course_id)
+-- );
+
+-- ============================================================
+-- Foreign Keys: Linking Tables
+-- ============================================================
+
+-- Foreign keys enforce referential integrity: you cannot
+-- insert a booking for a session that does not exist.
 
 -- The sessions table references courses and trainers:
--- FOREIGN KEY (course_id) REFERENCES courses(course_id)
+-- FOREIGN KEY (course_id)  REFERENCES courses(course_id)
+-- FOREIGN KEY (trainer_id) REFERENCES trainers(trainer_id)
 
--- If you try to delete a course that has sessions, MySQL will
--- block the delete unless you use CASCADE or SET NULL:
+-- Naming convention: prefix FK columns with fk_ to make
+-- the relationship obvious when reading the schema.
 
--- ON DELETE CASCADE  — delete child rows when parent is deleted
--- ON DELETE SET NULL — set FK to NULL when parent is deleted
--- ON DELETE RESTRICT — block the delete (default behaviour)
+-- ON DELETE behaviour:
+--   CASCADE   -- delete child rows when parent is deleted
+--   SET NULL  -- set FK to NULL when parent is deleted
+--   RESTRICT  -- block the delete (default)
 
 -- ============================================================
--- ALTER TABLE — Modifying Existing Tables
+-- ALTER TABLE: Modifying Existing Tables
 -- ============================================================
 
--- Add a column
+-- Add a column.
 ALTER TABLE departments ADD COLUMN location VARCHAR(100);
 
--- Change a column's type
+-- Change a column's data type.
 ALTER TABLE departments MODIFY COLUMN budget DECIMAL(14,2);
 
--- Rename a column
+-- Rename a column.
 ALTER TABLE departments CHANGE COLUMN location office_location VARCHAR(100);
 
--- Drop a column
+-- Drop a column.
 ALTER TABLE departments DROP COLUMN office_location;
 
--- Add a constraint after creation
+-- Add a constraint after creation.
 -- ALTER TABLE departments ADD CONSTRAINT chk_budget CHECK (budget >= 0);
 
+-- ALTER becomes harder once data exists, so get the design
+-- right before loading records where possible.
+
 -- ============================================================
--- DROP — Removing Objects
+-- DROP: Removing Objects
 -- ============================================================
 
--- Drop a table (and all its data — irreversible)
+-- Drop a table (and all its data, irreversible).
 DROP TABLE IF EXISTS departments;
 
--- Drop an entire database
+-- Drop an entire database.
 -- DROP DATABASE IF EXISTS test_db;
 
--- Use IF EXISTS to avoid errors when the object doesn't exist.
+-- Use IF EXISTS to avoid errors when the object is already gone.
 -- In production, never run DROP without confirming the target.
 
 -- ============================================================

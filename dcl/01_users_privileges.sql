@@ -1,65 +1,111 @@
 -- ============================================================
--- DCL — Users, Privileges, GRANT, REVOKE
+-- DCL: Users, Privileges, GRANT, REVOKE
 -- ============================================================
 -- Data Control Language manages who can access and modify
 -- data. Essential for production database security.
 -- ============================================================
 
 -- ============================================================
+-- User Accounts
+-- ============================================================
+
+-- A MySQL user account has two parts: username and hostname.
+-- Format: 'username'@'hostname'
+--
+-- The hostname controls WHERE the user can connect from.
+-- Examples:
+--   'app_user'@'localhost'       -- only from the local machine
+--   'app_user'@'192.168.1.%'    -- from any IP in that subnet
+--   'app_user'@'%'              -- from any host
+--
+-- Two accounts can share a username if their hostnames differ.
+-- 'jeff'@'localhost' and 'jeff'@'192.168.1.1' are separate accounts.
+
+-- ============================================================
 -- Creating Users
 -- ============================================================
 
--- Create a user that can connect from any host
+-- Create a user that can connect from any host.
 -- CREATE USER 'trainer_app'@'%' IDENTIFIED BY 'strong_password_here';
 
--- Create a user restricted to localhost
+-- Create a user restricted to localhost.
 -- CREATE USER 'local_admin'@'localhost' IDENTIFIED BY 'admin_pass_here';
 
 -- ============================================================
--- GRANT — Assigning Privileges
+-- GRANT: Assigning Privileges
 -- ============================================================
 
--- Read-only access to the training_db
+-- Syntax:
+-- GRANT privilege_list ON database.table TO 'user'@'host';
+--
+-- Scope options:
+--   *.*              -- all databases, all tables
+--   training_db.*    -- all tables in training_db
+--   training_db.bookings  -- one specific table
+
+-- Read-only access to the whole training_db.
 -- GRANT SELECT ON training_db.* TO 'trainer_app'@'%';
 
--- Full CRUD on specific tables
+-- Full CRUD on a specific table.
 -- GRANT SELECT, INSERT, UPDATE, DELETE ON training_db.bookings TO 'trainer_app'@'%';
 
--- All privileges on the entire database
+-- All privileges on the entire database.
 -- GRANT ALL PRIVILEGES ON training_db.* TO 'local_admin'@'localhost';
 
--- Apply the changes
+-- Column-level privileges: read-only on specific columns.
+-- GRANT SELECT(first_name, last_name) ON training_db.delegates TO 'trainer_app'@'%';
+
+-- Apply the changes.
 -- FLUSH PRIVILEGES;
 
 -- ============================================================
--- REVOKE — Removing Privileges
+-- Privilege Categories
 -- ============================================================
 
--- Remove INSERT and DELETE from the user
--- REVOKE INSERT, DELETE ON training_db.bookings FROM 'trainer_app'@'%';
+-- Administrative:  ALL, GRANT OPTION, CREATE USER, SHOW DATABASES
+-- DQL/DML:         SELECT, INSERT, UPDATE, DELETE, EXECUTE
+-- DDL:             CREATE, ALTER, DROP, CREATE TEMPORARY TABLES
 
--- Remove all privileges
+-- GRANT OPTION allows the user to grant their own privileges
+-- to others. Use sparingly.
+
+-- ============================================================
+-- REVOKE: Removing Privileges
+-- ============================================================
+
+-- Syntax mirrors GRANT but uses FROM instead of TO.
+-- REVOKE privilege_list ON database.table FROM 'user'@'host';
+
+-- Remove write privileges.
+-- REVOKE INSERT, UPDATE, DELETE ON training_db.bookings FROM 'trainer_app'@'%';
+
+-- Remove all privileges.
 -- REVOKE ALL PRIVILEGES ON training_db.* FROM 'trainer_app'@'%';
 
 -- ============================================================
 -- Checking Privileges
 -- ============================================================
 
--- See what a user can do
+-- See what a user can do.
 -- SHOW GRANTS FOR 'trainer_app'@'%';
 
--- See current user
+-- See current user and login user.
 -- SELECT CURRENT_USER();
+-- SELECT USER();
+
+-- The login user (USER()) includes the actual hostname used
+-- to connect. The current user (CURRENT_USER()) shows the
+-- matched account entry from the mysql.user table.
 
 -- ============================================================
 -- Principle of Least Privilege
 -- ============================================================
 
 -- Give each user only the access they need:
---   Application user  → SELECT, INSERT, UPDATE on specific tables
---   Reporting user    → SELECT only
---   Admin             → ALL PRIVILEGES (use sparingly)
---   CI/CD pipeline    → DDL + DML on deployment schemas only
+--   Application user  -> SELECT, INSERT, UPDATE on specific tables
+--   Reporting user    -> SELECT only
+--   Admin             -> ALL PRIVILEGES (use sparingly)
+--   CI/CD pipeline    -> DDL + DML on deployment schemas only
 
 -- Never give application accounts GRANT or DROP privileges.
 -- Never use the root account for application connections.
