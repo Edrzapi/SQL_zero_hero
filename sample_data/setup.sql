@@ -1,5 +1,5 @@
 -- ============================================================
--- Sample Database Setup — Training Bookings System
+-- Sample Database Setup - Training Bookings System
 -- ============================================================
 -- A teaching database modelling a training company.
 -- Trainers deliver courses to delegates via scheduled sessions.

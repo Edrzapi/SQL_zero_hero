@@ -1,0 +1,91 @@
+Core 1
++----+------------------------------+--------+
+| id | title                        | copies |
++----+------------------------------+--------+
+|  1 | Pride and Prejudice          |      3 |
+|  2 | Nineteen Eighty-Four         |      2 |
+|  4 | Dune                         |      4 |
+|  6 | The Time Machine             |      2 |
+|  7 | Animal Farm                  |      5 |
+| 10 | Murder on the Orient Express |      2 |
+| 12 | A Wizard of Earthsea         |      2 |
+| 13 | Brave New World              |      2 |
+| 14 | The Martian                  |      3 |
+| 16 | Wolf Hall                    |      2 |
+| 17 | The Remains of the Day       |      2 |
+| 19 | Frankenstein                 |      2 |
+| 20 | The War of the Worlds        |      3 |
++----+------------------------------+--------+
+(13 rows)
+
+Core 2
++----+-------------+--------+
+| id | title       | copies |
++----+-------------+--------+
+|  7 | Animal Farm |      5 |
++----+-------------+--------+
+(1 row)
+
+Core 3
++-----+--------------+
+| id  | name         |
++-----+--------------+
+| 101 | Amira Khan   |
+| 102 | Ben Taylor   |
+| 103 | Chloe Evans  |
+| 104 | Dev Patel    |
+| 105 | Ella Brown   |
+| 106 | Femi Adeyemi |
+| 108 | Harry Jones  |
++-----+--------------+
+(7 rows)
+
+Core 4
++-----+--------------+
+| id  | name         |
++-----+--------------+
+| 107 | Grace Wilson |
+| 109 | Ben Taylor   |
++-----+--------------+
+(2 rows)
+
+Core 5
++----+------------------------------+--------------+----------+------------+------------+
+| id | title                        | name         | type     | borrowed   | due        |
++----+------------------------------+--------------+----------+------------+------------+
+|  1 | Pride and Prejudice          | Amira Khan   | standard | 2026-09-01 | 2026-09-15 |
+|  2 | Nineteen Eighty-Four         | Ben Taylor   | student  | 2026-09-10 | 2026-10-01 |
+|  3 | Dune                         | Chloe Evans  | staff    | 2026-09-05 | 2026-10-03 |
+|  4 | Robinson Crusoe              | Ella Brown   | standard | 2026-09-20 | 2026-10-04 |
+|  5 | Animal Farm                  | Amira Khan   | standard | 2026-10-01 | 2026-10-15 |
+|  6 | Murder on the Orient Express | Dev Patel    | student  | 2026-08-28 | 2026-09-18 |
+|  7 | The Time Machine             | Femi Adeyemi | standard | 2026-10-10 | 2026-10-24 |
+|  8 | The Martian                  | Ben Taylor   | student  | 2026-09-15 | 2026-10-06 |
+|  9 | Brave New World              | Grace Wilson | staff    | 2026-08-01 | 2026-08-29 |
+| 10 | Frankenstein                 | Harry Jones  | student  | 2026-09-21 | 2026-10-12 |
+| 11 | Pride and Prejudice          | Ella Brown   | standard | 2026-09-27 | 2026-10-11 |
+| 12 | The War of the Worlds        | Ben Taylor   | standard | 2026-09-14 | 2026-09-28 |
++----+------------------------------+--------------+----------+------------+------------+
+(12 rows)
+
+Core 6
++----+------------------------------+-------------+----------+------------+-----------+------------+
+| id | title                        | name        | type     | due        | days_late | fine_pence |
++----+------------------------------+-------------+----------+------------+-----------+------------+
+|  6 | Murder on the Orient Express | Dev Patel   | student  | 2026-09-18 |        24 |        240 |
+|  3 | Dune                         | Chloe Evans | staff    | 2026-10-03 |         9 |          0 |
+|  4 | Robinson Crusoe              | Ella Brown  | standard | 2026-10-04 |         8 |        200 |
+|  8 | The Martian                  | Ben Taylor  | student  | 2026-10-06 |         6 |         60 |
+| 11 | Pride and Prejudice          | Ella Brown  | standard | 2026-10-11 |         1 |         25 |
++----+------------------------------+-------------+----------+------------+-----------+------------+
+(5 rows)
+
+Core 7
++----+-----------------------+--------------+------------+------------+-----------+------------+
+| id | title                 | name         | due        | returned   | days_late | fine_pence |
++----+-----------------------+--------------+------------+------------+-----------+------------+
+|  2 | Nineteen Eighty-Four  | Ben Taylor   | 2026-10-01 | 2026-10-05 |         4 |         40 |
+|  9 | Brave New World       | Grace Wilson | 2026-08-29 | 2026-09-10 |        12 |          0 |
+| 12 | The War of the Worlds | Ben Taylor   | 2026-09-28 | 2026-09-30 |         2 |         50 |
++----+-----------------------+--------------+------------+------------+-----------+------------+
+(3 rows)

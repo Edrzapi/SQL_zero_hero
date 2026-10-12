@@ -67,7 +67,7 @@ SELECT
     c.title,
     (SELECT COUNT(*) FROM sessions s WHERE s.course_id = c.course_id) AS session_count
 FROM courses c
-ORDER BY session_count DESC;
+ORDER BY session_count DESC, c.title;
 
 -- The subquery refers to c.course_id from the outer query,
 -- so it re-evaluates for each course row.
@@ -92,6 +92,8 @@ FROM trainers t
 WHERE NOT EXISTS (
     SELECT 1 FROM sessions s WHERE s.trainer_id = t.trainer_id
 );
+-- No rows on the fresh sample data: every trainer has a session.
+-- After the DML module adds Frank Miller, he is listed here.
 
 -- ============================================================
 -- Views: Saved Queries
@@ -128,7 +130,7 @@ LEFT JOIN sessions s ON c.course_id = s.course_id
 LEFT JOIN bookings b ON s.session_id = b.session_id AND b.status = 'confirmed'
 GROUP BY c.course_code, c.title;
 
-SELECT * FROM v_course_booking_counts ORDER BY total_bookings DESC;
+SELECT * FROM v_course_booking_counts ORDER BY total_bookings DESC, course_code;
 
 -- Views are useful for:
 --   Simplifying complex joins so callers write simpler queries

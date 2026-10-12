@@ -6,6 +6,10 @@
 -- objects. DDL operates on the schema, not the data.
 -- ============================================================
 
+-- The examples below work in training_db (run
+-- sample_data/setup.sql first if you haven't already).
+USE training_db;
+
 -- ============================================================
 -- CREATE DATABASE
 -- ============================================================
@@ -126,3 +130,10 @@ DROP TABLE IF EXISTS departments;
 --   Removes all rows but can be filtered with WHERE.
 --   Can be rolled back inside a transaction.
 --   Does NOT reset AUTO_INCREMENT.
+
+-- Both are refused on training_db's trainers table, because
+-- sessions has a foreign key to it:
+--   TRUNCATE: Error 1701, Cannot truncate a table referenced in
+--             a foreign key constraint
+--   DELETE:   Error 1451, Cannot delete or update a parent row
+-- Child tables (bookings) must be emptied first.

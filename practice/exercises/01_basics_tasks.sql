@@ -1,5 +1,5 @@
 -- ============================================================
--- Task 01: Basics — SELECT, WHERE, ORDER BY
+-- Task 01: Basics - SELECT, WHERE, ORDER BY
 -- ============================================================
 -- Run sample_data/setup.sql first if you haven't already.
 -- ============================================================

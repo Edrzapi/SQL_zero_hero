@@ -58,9 +58,11 @@ SELECT
     s.start_date
 FROM courses c
 LEFT JOIN sessions s ON c.course_id = s.course_id
-ORDER BY c.course_code;
+ORDER BY c.course_code, s.start_date;
 
 -- Courses with no sessions will show NULL for session columns.
+-- Every course in the sample data has a session, so add a course
+-- of your own to see one (and to see a row in the next query).
 
 -- ------------------------------------------------------------
 -- Using LEFT JOIN to find "orphan" rows
@@ -92,7 +94,10 @@ SELECT
     s.start_date
 FROM sessions s
 RIGHT JOIN trainers t ON s.trainer_id = t.trainer_id
-ORDER BY t.last_name;
+ORDER BY t.last_name, s.start_date;
+
+-- Every trainer in the fresh sample data has a session. After the
+-- DML module adds Frank Miller, he appears with NULL session columns.
 
 -- In practice, you can always rewrite a RIGHT JOIN as a LEFT
 -- JOIN by swapping the table order. Most teams standardise

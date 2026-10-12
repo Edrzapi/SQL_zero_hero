@@ -55,8 +55,9 @@
 -- Column-level privileges: read-only on specific columns.
 -- GRANT SELECT(first_name, last_name) ON training_db.delegates TO 'trainer_app'@'%';
 
--- Apply the changes.
--- FLUSH PRIVILEGES;
+-- GRANT and REVOKE take effect at once. FLUSH PRIVILEGES is only
+-- needed after editing the mysql grant tables directly, which you
+-- should not do.
 
 -- ============================================================
 -- Privilege Categories
@@ -79,8 +80,13 @@
 -- Remove write privileges.
 -- REVOKE INSERT, UPDATE, DELETE ON training_db.bookings FROM 'trainer_app'@'%';
 
--- Remove all privileges.
+-- Remove all privileges on the database. This does not touch
+-- grants made on single tables or columns (training_db.bookings,
+-- the delegates columns above): revoke those separately.
 -- REVOKE ALL PRIVILEGES ON training_db.* FROM 'trainer_app'@'%';
+
+-- Remove every privilege at every level in one go.
+-- REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'trainer_app'@'%';
 
 -- ============================================================
 -- Checking Privileges

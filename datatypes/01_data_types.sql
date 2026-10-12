@@ -9,22 +9,23 @@
 -- Numeric Types
 -- ============================================================
 
--- INT          — whole numbers (-2B to 2B)
--- BIGINT       — large integers
--- DECIMAL(p,s) — exact precision (p = total digits, s = after decimal)
--- FLOAT/DOUBLE — approximate floating point (avoid for money)
+-- INT          - whole numbers (-2B to 2B)
+-- BIGINT       - large integers
+-- DECIMAL(p,s) - exact precision (p = total digits, s = after decimal)
+-- FLOAT/DOUBLE - approximate floating point (avoid for money)
 
 -- For currency, always use DECIMAL:
---   price DECIMAL(8,2)  →  up to 999,999.99
+--   price DECIMAL(8,2)  ->  up to 999,999.99
 
 -- ============================================================
 -- Text Types
 -- ============================================================
 
--- CHAR(n)      — fixed-length string (padded with spaces)
--- VARCHAR(n)   — variable-length string (up to n characters)
--- TEXT         — large text blocks (no length limit in practice)
--- ENUM(...)    — one value from a predefined list
+-- CHAR(n)      - fixed-length string (padded with spaces)
+-- VARCHAR(n)   - variable-length string (up to n characters)
+-- TEXT         - large text blocks (up to 64 KB in MySQL;
+--                MEDIUMTEXT 16 MB, LONGTEXT 4 GB)
+-- ENUM(...)    - one value from a predefined list
 
 -- VARCHAR(100) is the most common choice for names, emails, etc.
 
@@ -32,29 +33,32 @@
 -- Date and Time Types
 -- ============================================================
 
--- DATE         — 'YYYY-MM-DD'
--- TIME         — 'HH:MM:SS'
--- DATETIME     — 'YYYY-MM-DD HH:MM:SS'
--- TIMESTAMP    — like DATETIME but auto-updates on row modification
+-- DATE         - 'YYYY-MM-DD'
+-- TIME         - 'HH:MM:SS'
+-- DATETIME     - 'YYYY-MM-DD HH:MM:SS'
+-- TIMESTAMP    - like DATETIME, but stored in UTC and limited to
+--                1970 to 2038. In MySQL 8 it only fills or updates
+--                itself when declared with DEFAULT CURRENT_TIMESTAMP
+--                and ON UPDATE CURRENT_TIMESTAMP
 
 -- ============================================================
 -- Boolean
 -- ============================================================
 
--- BOOLEAN / BOOL — stored as TINYINT(1) in MySQL
+-- BOOLEAN / BOOL - stored as TINYINT(1) in MySQL
 --   TRUE = 1, FALSE = 0
 
 -- ============================================================
 -- Constraints
 -- ============================================================
 
--- NOT NULL       — column cannot be empty
--- UNIQUE         — no duplicate values in the column
--- DEFAULT        — fallback value if none provided
--- PRIMARY KEY    — NOT NULL + UNIQUE, identifies each row
--- FOREIGN KEY    — links to another table's primary key
--- AUTO_INCREMENT — automatically assigns the next integer
--- CHECK          — validates a condition (MySQL 8.0.16+)
+-- NOT NULL       - column cannot be empty
+-- UNIQUE         - no duplicate values in the column
+-- DEFAULT        - fallback value if none provided
+-- PRIMARY KEY    - NOT NULL + UNIQUE, identifies each row
+-- FOREIGN KEY    - links to another table's primary key
+-- AUTO_INCREMENT - automatically assigns the next integer
+-- CHECK          - validates a condition (MySQL 8.0.16+)
 
 -- ============================================================
 -- Example: Table with Constraints

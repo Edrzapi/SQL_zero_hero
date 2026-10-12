@@ -1,0 +1,107 @@
+Core 1
++----+---------------------------+--------+
+| id | title                     | copies |
++----+---------------------------+--------+
+|  3 | The Hobbit                |      0 |
+|  9 | The Left Hand of Darkness |      0 |
++----+---------------------------+--------+
+(2 rows)
+
+Core 2
++------------------------------+------+
+| title                        | year |
++------------------------------+------+
+| Robinson Crusoe              | 1719 |
+| Pride and Prejudice          | 1813 |
+| Emma                         | 1815 |
+| Frankenstein                 | 1818 |
+| The Time Machine             | 1895 |
+| The War of the Worlds        | 1898 |
+| The Murder of Roger Ackroyd  | 1926 |
+| Brave New World              | 1932 |
+| Murder on the Orient Express | 1934 |
+| The Hobbit                   | 1937 |
+| Animal Farm                  | 1945 |
+| Nineteen Eighty-Four         | 1949 |
++------------------------------+------+
+(12 rows)
+
+Core 3
++----+---------------------------+------+
+| id | title                     | year |
++----+---------------------------+------+
+|  4 | Dune                      | 1965 |
+|  9 | The Left Hand of Darkness | 1969 |
+| 14 | The Martian               | 2011 |
++----+---------------------------+------+
+(3 rows)
+
+Core 4
++------------------------------+------+
+| title                        | year |
++------------------------------+------+
+| The Murder of Roger Ackroyd  | 1926 |
+| Brave New World              | 1932 |
+| Murder on the Orient Express | 1934 |
+| The Hobbit                   | 1937 |
+| Animal Farm                  | 1945 |
+| Nineteen Eighty-Four         | 1949 |
+| Dune                         | 1965 |
+| A Wizard of Earthsea         | 1968 |
+| The Left Hand of Darkness    | 1969 |
+| The Remains of the Day       | 1989 |
++------------------------------+------+
+(10 rows)
+
+Core 5
++----+------------------------------+------+
+| id | title                        | year |
++----+------------------------------+------+
+|  3 | The Hobbit                   | 1937 |
+|  6 | The Time Machine             | 1895 |
+|  9 | The Left Hand of Darkness    | 1969 |
+| 10 | Murder on the Orient Express | 1934 |
+| 11 | The Murder of Roger Ackroyd  | 1926 |
+| 14 | The Martian                  | 2011 |
+| 17 | The Remains of the Day       | 1989 |
+| 20 | The War of the Worlds        | 1898 |
++----+------------------------------+------+
+(8 rows)
+
+Core 6
++---------------+-----------------------+
+| author        | title                 |
++---------------+-----------------------+
+| George Orwell | Animal Farm           |
+| George Orwell | Nineteen Eighty-Four  |
+| H. G. Wells   | The Time Machine      |
+| H. G. Wells   | The War of the Worlds |
+| Jane Austen   | Emma                  |
+| Jane Austen   | Pride and Prejudice   |
++---------------+-----------------------+
+(6 rows)
+
+Core 7
++----+---------+-----------+------------+
+| id | book_id | member_id | borrowed   |
++----+---------+-----------+------------+
+|  3 |       4 |       103 | 2026-09-05 |
+|  4 |       5 |       105 | 2026-09-20 |
+|  5 |       7 |       101 | 2026-10-01 |
+|  6 |      10 |       104 | 2026-08-28 |
+|  7 |       6 |       106 | 2026-10-10 |
+|  8 |      14 |       102 | 2026-09-15 |
+| 10 |      19 |       108 | 2026-09-21 |
+| 11 |       1 |       105 | 2026-09-27 |
++----+---------+-----------+------------+
+(8 rows)
+
+Core 8
++--------------+---------+------------+
+| name         | type    | joined     |
++--------------+---------+------------+
+| Grace Wilson | staff   | 2018-07-01 |
+| Chloe Evans  | staff   | 2019-05-20 |
+| Ben Taylor   | student | 2024-09-02 |
++--------------+---------+------------+
+(3 rows)

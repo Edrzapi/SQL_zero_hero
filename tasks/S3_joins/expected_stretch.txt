@@ -1,0 +1,59 @@
+Stretch 1
++-----+--------------+
+| id  | name         |
++-----+--------------+
+| 102 | Ben Taylor   |
+| 103 | Chloe Evans  |
+| 106 | Femi Adeyemi |
+| 109 | Ben Taylor   |
++-----+--------------+
+(4 rows)
+
+Stretch 2
++-------------------+--------+
+| name              | role   |
++-------------------+--------+
+| Agatha Christie   | author |
+| Aldous Huxley     | author |
+| Amira Khan        | member |
+| Andrea Levy       | author |
+| Andy Weir         | author |
+| Ben Taylor        | member |
+| Chloe Evans       | member |
+| Daniel Defoe      | author |
+| Dev Patel         | member |
+| Ella Brown        | member |
+| Femi Adeyemi      | member |
+| Frank Herbert     | author |
+| George Orwell     | author |
+| Grace Wilson      | member |
+| H. G. Wells       | author |
+| Harry Jones       | member |
+| Hilary Mantel     | author |
+| J. R. R. Tolkien  | author |
+| Jane Austen       | author |
+| Kazuo Ishiguro    | author |
+| Mary Shelley      | author |
+| Ursula K. Le Guin | author |
++-------------------+--------+
+(22 rows)
+
+Stretch 3
++------------+------------+-------------+
+| name       | first_loan | second_loan |
++------------+------------+-------------+
+| Ella Brown |          4 |          11 |
++------------+------------+-------------+
+(1 row)
+
+Stretch 4
++----+---------------------------+---------+--------------+
+| id | title                     | loan_id | name         |
++----+---------------------------+---------+--------------+
+|  4 | Dune                      |       3 | Chloe Evans  |
+|  6 | The Time Machine          |       7 | Femi Adeyemi |
+|  9 | The Left Hand of Darkness |    NULL | NULL         |
+| 14 | The Martian               |       8 | Ben Taylor   |
+| 20 | The War of the Worlds     |      12 | Ben Taylor   |
++----+---------------------------+---------+--------------+
+(5 rows)

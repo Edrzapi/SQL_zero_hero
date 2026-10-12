@@ -22,12 +22,15 @@ USE training_db;
 -- No ties: even identical values get different numbers.
 
 -- Number all courses by price (most expensive first).
+-- Three courses cost 750: without the course_code tie-breaker
+-- the database may number them in any order.
 SELECT
-    ROW_NUMBER() OVER (ORDER BY price DESC) AS row_num,
+    ROW_NUMBER() OVER (ORDER BY price DESC, course_code) AS row_num,
     course_code,
     title,
     price
-FROM courses;
+FROM courses
+ORDER BY row_num;
 
 -- Row number across the whole table, ordered by level then code.
 SELECT
@@ -35,7 +38,8 @@ SELECT
     level,
     course_code,
     title
-FROM courses;
+FROM courses
+ORDER BY row_num;
 
 -- ============================================================
 -- RANK and DENSE_RANK: Handling Ties
@@ -50,7 +54,8 @@ SELECT
     price,
     RANK()       OVER (ORDER BY price DESC) AS price_rank,
     DENSE_RANK() OVER (ORDER BY price DESC) AS price_dense_rank
-FROM courses;
+FROM courses
+ORDER BY price_rank, title;
 
 -- When to use which:
 --   RANK       when the gap matters (competition rankings)
@@ -70,7 +75,8 @@ SELECT
     title,
     price,
     RANK() OVER (PARTITION BY level ORDER BY price DESC) AS rank_in_level
-FROM courses;
+FROM courses
+ORDER BY level, rank_in_level, title;
 
 -- Row number within each level.
 SELECT
@@ -78,7 +84,8 @@ SELECT
     level,
     course_code,
     title
-FROM courses;
+FROM courses
+ORDER BY level, num_in_level;
 
 -- ============================================================
 -- NTILE: Divide Rows into Buckets
@@ -92,10 +99,14 @@ FROM courses;
 SELECT
     title,
     price,
-    NTILE(3) OVER (ORDER BY price) AS price_tier
-FROM courses;
+    NTILE(3) OVER (ORDER BY price, course_code) AS price_tier
+FROM courses
+ORDER BY price, course_code;
 
 -- Tier 1 = cheapest third, tier 3 = most expensive third.
+-- NTILE cuts by row count, not by value, so the three 750
+-- courses are split across tiers 2 and 3. The course_code
+-- tie-breaker decides which one goes where.
 
 -- ============================================================
 -- LAG and LEAD: Access Adjacent Rows
@@ -106,26 +117,30 @@ FROM courses;
 -- Default offset is 1 (previous/next row).
 
 -- Compare each course's price to the previous one.
+-- course_code breaks the ties, so "previous" is always the same row.
 SELECT
     title,
     price,
-    LAG(price) OVER (ORDER BY price) AS prev_price,
-    price - LAG(price) OVER (ORDER BY price) AS price_gap
-FROM courses;
+    LAG(price) OVER (ORDER BY price, course_code) AS prev_price,
+    price - LAG(price) OVER (ORDER BY price, course_code) AS price_gap
+FROM courses
+ORDER BY price, course_code;
 
 -- Look ahead to the next course's price.
 SELECT
     title,
     price,
-    LEAD(price) OVER (ORDER BY price) AS next_price
-FROM courses;
+    LEAD(price) OVER (ORDER BY price, course_code) AS next_price
+FROM courses
+ORDER BY price, course_code;
 
 -- LAG with offset 2: look back 2 rows.
 SELECT
     title,
     price,
-    LAG(price, 2) OVER (ORDER BY price) AS two_back
-FROM courses;
+    LAG(price, 2) OVER (ORDER BY price, course_code) AS two_back
+FROM courses
+ORDER BY price, course_code;
 
 -- ============================================================
 -- FIRST_VALUE and LAST_VALUE
@@ -133,8 +148,10 @@ FROM courses;
 
 -- FIRST_VALUE returns the value from the first row in the window.
 -- LAST_VALUE returns the value from the last row, but beware:
--- the default frame is ROWS BETWEEN UNBOUNDED PRECEDING AND
--- CURRENT ROW, so LAST_VALUE often just returns the current row.
+-- with an ORDER BY the default frame is RANGE BETWEEN UNBOUNDED
+-- PRECEDING AND CURRENT ROW (the rows so far plus any rows tied
+-- with the current one), so LAST_VALUE usually just returns the
+-- current row.
 
 -- Show each course alongside the cheapest course in its level.
 SELECT
@@ -142,9 +159,10 @@ SELECT
     title,
     price,
     FIRST_VALUE(title) OVER (
-        PARTITION BY level ORDER BY price
+        PARTITION BY level ORDER BY price, course_code
     ) AS cheapest_in_level
-FROM courses;
+FROM courses
+ORDER BY level, price, course_code;
 
 -- To get the true last value, specify the full frame:
 SELECT
@@ -152,10 +170,11 @@ SELECT
     title,
     price,
     LAST_VALUE(title) OVER (
-        PARTITION BY level ORDER BY price
+        PARTITION BY level ORDER BY price, course_code
         ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
     ) AS most_expensive_in_level
-FROM courses;
+FROM courses
+ORDER BY level, price, course_code;
 
 -- ============================================================
 -- Running Totals and Moving Aggregates
@@ -171,12 +190,19 @@ FROM bookings
 WHERE status = 'confirmed'
 ORDER BY booking_date;
 
+-- Two confirmed bookings share 2024-06-10, and both show 10:
+-- the default RANGE frame counts every row tied with the current
+-- one. Add ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+-- (and a tie-breaker such as booking_id) to count one row at a time.
+
 -- Running sum of course prices ordered by price.
 SELECT
     title,
     price,
     SUM(price) OVER (ORDER BY price) AS running_sum
-FROM courses;
+FROM courses
+ORDER BY price, course_code;
+-- Tied prices share a running sum for the same reason.
 
 -- ============================================================
 -- Window Functions vs GROUP BY
@@ -206,4 +232,8 @@ SELECT
     DENSE_RANK() OVER w AS price_dense,
     ROW_NUMBER() OVER w AS row_num
 FROM courses
-WINDOW w AS (ORDER BY price DESC);
+WINDOW w AS (ORDER BY price DESC)
+ORDER BY row_num;
+-- RANK and DENSE_RANK need the ties in w. ROW_NUMBER numbers the
+-- tied 750 courses in no fixed order: give it its own OVER with a
+-- tie-breaker (as at the top of this file) when that matters.

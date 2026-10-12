@@ -49,28 +49,34 @@ FROM courses;
 -- GROUP BY splits rows into groups based on column values,
 -- then applies the aggregate function to each group separately.
 
+-- MySQL 8 does not sort the groups for you: add ORDER BY.
+-- level is an ENUM, so it sorts in list order
+-- (beginner, intermediate, advanced), not A-Z.
+
 -- Number of courses at each level.
 SELECT level, COUNT(*) AS course_count
 FROM courses
-GROUP BY level;
+GROUP BY level
+ORDER BY level;
 
 -- Average price per level.
 SELECT level, AVG(price) AS avg_price
 FROM courses
-GROUP BY level;
+GROUP BY level
+ORDER BY level;
 
 -- Number of delegates per company.
 SELECT company, COUNT(*) AS delegate_count
 FROM delegates
 GROUP BY company
-ORDER BY delegate_count DESC;
+ORDER BY delegate_count DESC, company;
 
 -- Total bookings per session (confirmed only).
 SELECT session_id, COUNT(*) AS bookings
 FROM bookings
 WHERE status = 'confirmed'
 GROUP BY session_id
-ORDER BY bookings DESC;
+ORDER BY bookings DESC, session_id;
 
 -- Multiple columns in GROUP BY: each unique combination
 -- of values becomes its own group.
@@ -92,20 +98,23 @@ ORDER BY location, level;
 SELECT company, COUNT(*) AS delegate_count
 FROM delegates
 GROUP BY company
-HAVING delegate_count > 2;
+HAVING delegate_count > 2
+ORDER BY company;
 
 -- Levels where the average price exceeds 700.
 SELECT level, AVG(price) AS avg_price
 FROM courses
 GROUP BY level
-HAVING avg_price > 700;
+HAVING avg_price > 700
+ORDER BY level;
 
 -- Sessions with 3 or more confirmed bookings.
 SELECT session_id, COUNT(*) AS confirmed_bookings
 FROM bookings
 WHERE status = 'confirmed'
 GROUP BY session_id
-HAVING confirmed_bookings >= 3;
+HAVING confirmed_bookings >= 3
+ORDER BY session_id;
 
 -- ============================================================
 -- Correct Keyword Order
@@ -130,7 +139,7 @@ JOIN sessions s ON c.course_id = s.course_id
 JOIN bookings b ON s.session_id = b.session_id
 WHERE b.status = 'confirmed'
 GROUP BY c.title
-ORDER BY total_bookings DESC;
+ORDER BY total_bookings DESC, c.title;
 
 -- Average session size per trainer.
 SELECT
@@ -143,4 +152,4 @@ JOIN sessions s ON t.trainer_id = s.trainer_id
 JOIN bookings b ON s.session_id = b.session_id
 WHERE b.status = 'confirmed'
 GROUP BY t.trainer_id
-ORDER BY avg_per_session DESC;
+ORDER BY avg_per_session DESC, trainer;

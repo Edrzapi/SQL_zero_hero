@@ -1,0 +1,83 @@
+Core 1
++----+------------------------------+--------------+------------+------------+
+| id | title                        | name         | borrowed   | returned   |
++----+------------------------------+--------------+------------+------------+
+|  1 | Pride and Prejudice          | Amira Khan   | 2026-09-01 | 2026-09-12 |
+|  2 | Nineteen Eighty-Four         | Ben Taylor   | 2026-09-10 | 2026-10-05 |
+|  3 | Dune                         | Chloe Evans  | 2026-09-05 | NULL       |
+|  4 | Robinson Crusoe              | Ella Brown   | 2026-09-20 | NULL       |
+|  5 | Animal Farm                  | Amira Khan   | 2026-10-01 | NULL       |
+|  6 | Murder on the Orient Express | Dev Patel    | 2026-08-28 | NULL       |
+|  7 | The Time Machine             | Femi Adeyemi | 2026-10-10 | NULL       |
+|  8 | The Martian                  | Ben Taylor   | 2026-09-15 | NULL       |
+|  9 | Brave New World              | Grace Wilson | 2026-08-01 | 2026-09-10 |
+| 10 | Frankenstein                 | Harry Jones  | 2026-09-21 | NULL       |
+| 11 | Pride and Prejudice          | Ella Brown   | 2026-09-27 | NULL       |
+| 12 | The War of the Worlds        | Ben Taylor   | 2026-09-14 | 2026-09-30 |
++----+------------------------------+--------------+------------+------------+
+(12 rows)
+
+Core 2
++----+------------------------------+--------------+----------+------------+
+| id | title                        | name         | type     | borrowed   |
++----+------------------------------+--------------+----------+------------+
+|  6 | Murder on the Orient Express | Dev Patel    | student  | 2026-08-28 |
+|  3 | Dune                         | Chloe Evans  | staff    | 2026-09-05 |
+|  8 | The Martian                  | Ben Taylor   | student  | 2026-09-15 |
+|  4 | Robinson Crusoe              | Ella Brown   | standard | 2026-09-20 |
+| 10 | Frankenstein                 | Harry Jones  | student  | 2026-09-21 |
+| 11 | Pride and Prejudice          | Ella Brown   | standard | 2026-09-27 |
+|  5 | Animal Farm                  | Amira Khan   | standard | 2026-10-01 |
+|  7 | The Time Machine             | Femi Adeyemi | standard | 2026-10-10 |
++----+------------------------------+--------------+----------+------------+
+(8 rows)
+
+Core 3
++-----+--------------+---------+
+| id  | name         | loan_id |
++-----+--------------+---------+
+| 101 | Amira Khan   |       5 |
+| 102 | Ben Taylor   |       8 |
+| 103 | Chloe Evans  |       3 |
+| 104 | Dev Patel    |       6 |
+| 105 | Ella Brown   |       4 |
+| 105 | Ella Brown   |      11 |
+| 106 | Femi Adeyemi |       7 |
+| 107 | Grace Wilson |    NULL |
+| 108 | Harry Jones  |      10 |
+| 109 | Ben Taylor   |    NULL |
++-----+--------------+---------+
+(10 rows)
+
+Core 4
++----+-----------------------------+
+| id | title                       |
++----+-----------------------------+
+|  3 | The Hobbit                  |
+|  8 | Emma                        |
+|  9 | The Left Hand of Darkness   |
+| 11 | The Murder of Roger Ackroyd |
+| 12 | A Wizard of Earthsea        |
+| 15 | Small Island                |
+| 16 | Wolf Hall                   |
+| 17 | The Remains of the Day      |
+| 18 | Never Let Me Go             |
++----+-----------------------------+
+(9 rows)
+
+Core 5
++------------+------------+------------+
+| name       | borrowed   | returned   |
++------------+------------+------------+
+| Amira Khan | 2026-09-01 | 2026-09-12 |
+| Ella Brown | 2026-09-27 | NULL       |
++------------+------------+------------+
+(2 rows)
+
+Core 6
++------------+----------+-----------+
+| name       | first_id | second_id |
++------------+----------+-----------+
+| Ben Taylor |      102 |       109 |
++------------+----------+-----------+
+(1 row)

@@ -1,5 +1,5 @@
 -- ============================================================
--- Task 02: Aggregation — COUNT, SUM, AVG, GROUP BY, HAVING
+-- Task 02: Aggregation - COUNT, SUM, AVG, GROUP BY, HAVING
 -- ============================================================
 
 USE training_db;

@@ -69,7 +69,7 @@ DELETE FROM bookings;
 
 -- Check the damage.
 SELECT COUNT(*) AS remaining FROM bookings;
--- 0 rows
+-- remaining is 0
 
 -- Undo everything.
 ROLLBACK;

@@ -1,5 +1,5 @@
 -- ============================================================
--- Solutions: Task 01 — Basics
+-- Solutions: Task 01 - Basics
 -- ============================================================
 
 USE training_db;
@@ -20,10 +20,11 @@ SELECT * FROM courses WHERE price > 700;
 SELECT * FROM delegates WHERE company = 'Acme Corp';
 
 -- 6.
-SELECT * FROM courses WHERE duration_days >= 3 ORDER BY price DESC;
+SELECT * FROM courses WHERE duration_days >= 3 ORDER BY price DESC, course_code;
 
--- 7.
-SELECT * FROM courses ORDER BY price DESC LIMIT 3;
+-- 7. Three courses tie at 750 for third place: the course_code
+--    tie-breaker makes LIMIT pick the same one every time.
+SELECT * FROM courses ORDER BY price DESC, course_code LIMIT 3;
 
 -- 8.
 SELECT * FROM trainers WHERE speciality LIKE '%Python%';

@@ -1,0 +1,81 @@
+Stretch 1
++---------+------------------------------+------+
+| quarter | title                        | year |
++---------+------------------------------+------+
+|       1 | Robinson Crusoe              | 1719 |
+|       1 | Pride and Prejudice          | 1813 |
+|       1 | Emma                         | 1815 |
+|       1 | Frankenstein                 | 1818 |
+|       1 | The Time Machine             | 1895 |
+|       2 | The War of the Worlds        | 1898 |
+|       2 | The Murder of Roger Ackroyd  | 1926 |
+|       2 | Brave New World              | 1932 |
+|       2 | Murder on the Orient Express | 1934 |
+|       2 | The Hobbit                   | 1937 |
+|       3 | Animal Farm                  | 1945 |
+|       3 | Nineteen Eighty-Four         | 1949 |
+|       3 | Dune                         | 1965 |
+|       3 | A Wizard of Earthsea         | 1968 |
+|       3 | The Left Hand of Darkness    | 1969 |
+|       4 | The Remains of the Day       | 1989 |
+|       4 | Small Island                 | 2004 |
+|       4 | Never Let Me Go              | 2005 |
+|       4 | Wolf Hall                    | 2009 |
+|       4 | The Martian                  | 2011 |
++---------+------------------------------+------+
+(20 rows)
+
+Stretch 2
++-----------------+------------------------------+------+
+| genre           | title                        | year |
++-----------------+------------------------------+------+
+| Adventure       | Robinson Crusoe              | 1719 |
+| Classic         | Emma                         | 1815 |
+| Classic         | Pride and Prejudice          | 1813 |
+| Crime           | Murder on the Orient Express | 1934 |
+| Crime           | The Murder of Roger Ackroyd  | 1926 |
+| Dystopian       | Nineteen Eighty-Four         | 1949 |
+| Dystopian       | Animal Farm                  | 1945 |
+| Fantasy         | A Wizard of Earthsea         | 1968 |
+| Fantasy         | The Hobbit                   | 1937 |
+| Gothic          | Frankenstein                 | 1818 |
+| Historical      | Wolf Hall                    | 2009 |
+| Historical      | Small Island                 | 2004 |
+| Literary        | Never Let Me Go              | 2005 |
+| Literary        | The Remains of the Day       | 1989 |
+| Science Fiction | The Martian                  | 2011 |
+| Science Fiction | The Left Hand of Darkness    | 1969 |
++-----------------+------------------------------+------+
+(16 rows)
+
+Stretch 3
++-----------+----+------------+---------------------+
+| member_id | id | borrowed   | days_since_previous |
++-----------+----+------------+---------------------+
+|       101 |  1 | 2026-09-01 |                NULL |
+|       101 |  5 | 2026-10-01 |                  30 |
+|       102 |  2 | 2026-09-10 |                NULL |
+|       102 |  8 | 2026-09-15 |                   5 |
+|       105 |  4 | 2026-09-20 |                NULL |
+|       105 | 11 | 2026-09-27 |                   7 |
++-----------+----+------------+---------------------+
+(6 rows)
+
+Stretch 4
++----+------------+--------------+---------------+
+| id | borrowed   | loans_so_far | next_borrowed |
++----+------------+--------------+---------------+
+|  9 | 2026-08-01 |            1 | 2026-08-28    |
+|  6 | 2026-08-28 |            2 | 2026-09-01    |
+|  1 | 2026-09-01 |            3 | 2026-09-05    |
+|  3 | 2026-09-05 |            4 | 2026-09-10    |
+|  2 | 2026-09-10 |            5 | 2026-09-14    |
+| 12 | 2026-09-14 |            6 | 2026-09-15    |
+|  8 | 2026-09-15 |            7 | 2026-09-20    |
+|  4 | 2026-09-20 |            8 | 2026-09-21    |
+| 10 | 2026-09-21 |            9 | 2026-09-27    |
+| 11 | 2026-09-27 |           10 | 2026-10-01    |
+|  5 | 2026-10-01 |           11 | 2026-10-10    |
+|  7 | 2026-10-10 |           12 | NULL          |
++----+------------+--------------+---------------+
+(12 rows)

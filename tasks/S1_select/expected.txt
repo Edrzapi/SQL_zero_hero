@@ -1,0 +1,145 @@
+Core 1
++----+------------------------------+-------------------+------+-----------------+--------+--------+--------+
+| id | title                        | author            | year | genre           | copies | format | length |
++----+------------------------------+-------------------+------+-----------------+--------+--------+--------+
+|  1 | Pride and Prejudice          | Jane Austen       | 1813 | Classic         |      3 | print  |    432 |
+|  2 | Nineteen Eighty-Four         | George Orwell     | 1949 | Dystopian       |      2 | print  |    328 |
+|  3 | The Hobbit                   | J. R. R. Tolkien  | 1937 | Fantasy         |      0 | print  |    310 |
+|  4 | Dune                         | Frank Herbert     | 1965 | Science Fiction |      4 | print  |    412 |
+|  5 | Robinson Crusoe              | Daniel Defoe      | 1719 | Adventure       |      1 | print  |    320 |
+|  6 | The Time Machine             | H. G. Wells       | 1895 | Science Fiction |      2 | ebook  |    118 |
+|  7 | Animal Farm                  | George Orwell     | 1945 | Dystopian       |      5 | print  |    112 |
+|  8 | Emma                         | Jane Austen       | 1815 | Classic         |      1 | audio  |   1150 |
+|  9 | The Left Hand of Darkness    | Ursula K. Le Guin | 1969 | Science Fiction |      0 | print  |    304 |
+| 10 | Murder on the Orient Express | Agatha Christie   | 1934 | Crime           |      2 | print  |    256 |
+| 11 | The Murder of Roger Ackroyd  | Agatha Christie   | 1926 | Crime           |      1 | ebook  |    312 |
+| 12 | A Wizard of Earthsea         | Ursula K. Le Guin | 1968 | Fantasy         |      2 | print  |    183 |
+| 13 | Brave New World              | Aldous Huxley     | 1932 | Dystopian       |      2 | audio  |    480 |
+| 14 | The Martian                  | Andy Weir         | 2011 | Science Fiction |      3 | print  |    369 |
+| 15 | Small Island                 | Andrea Levy       | 2004 | Historical      |      1 | print  |    441 |
+| 16 | Wolf Hall                    | Hilary Mantel     | 2009 | Historical      |      2 | audio  |   1440 |
+| 17 | The Remains of the Day       | Kazuo Ishiguro    | 1989 | Literary        |      2 | print  |    258 |
+| 18 | Never Let Me Go              | Kazuo Ishiguro    | 2005 | Literary        |      1 | ebook  |    288 |
+| 19 | Frankenstein                 | Mary Shelley      | 1818 | Gothic          |      2 | print  |    280 |
+| 20 | The War of the Worlds        | H. G. Wells       | 1898 | Science Fiction |      3 | audio  |    410 |
++----+------------------------------+-------------------+------+-----------------+--------+--------+--------+
+(20 rows)
+
+Core 2
++------------------------------+-------------------+------+
+| title                        | author            | year |
++------------------------------+-------------------+------+
+| A Wizard of Earthsea         | Ursula K. Le Guin | 1968 |
+| Animal Farm                  | George Orwell     | 1945 |
+| Brave New World              | Aldous Huxley     | 1932 |
+| Dune                         | Frank Herbert     | 1965 |
+| Emma                         | Jane Austen       | 1815 |
+| Frankenstein                 | Mary Shelley      | 1818 |
+| Murder on the Orient Express | Agatha Christie   | 1934 |
+| Never Let Me Go              | Kazuo Ishiguro    | 2005 |
+| Nineteen Eighty-Four         | George Orwell     | 1949 |
+| Pride and Prejudice          | Jane Austen       | 1813 |
+| Robinson Crusoe              | Daniel Defoe      | 1719 |
+| Small Island                 | Andrea Levy       | 2004 |
+| The Hobbit                   | J. R. R. Tolkien  | 1937 |
+| The Left Hand of Darkness    | Ursula K. Le Guin | 1969 |
+| The Martian                  | Andy Weir         | 2011 |
+| The Murder of Roger Ackroyd  | Agatha Christie   | 1926 |
+| The Remains of the Day       | Kazuo Ishiguro    | 1989 |
+| The Time Machine             | H. G. Wells       | 1895 |
+| The War of the Worlds        | H. G. Wells       | 1898 |
+| Wolf Hall                    | Hilary Mantel     | 2009 |
++------------------------------+-------------------+------+
+(20 rows)
+
+Core 3
++------------------------------+------+-----+
+| title                        | year | age |
++------------------------------+------+-----+
+| Robinson Crusoe              | 1719 | 307 |
+| Pride and Prejudice          | 1813 | 213 |
+| Emma                         | 1815 | 211 |
+| Frankenstein                 | 1818 | 208 |
+| The Time Machine             | 1895 | 131 |
+| The War of the Worlds        | 1898 | 128 |
+| The Murder of Roger Ackroyd  | 1926 | 100 |
+| Brave New World              | 1932 |  94 |
+| Murder on the Orient Express | 1934 |  92 |
+| The Hobbit                   | 1937 |  89 |
+| Animal Farm                  | 1945 |  81 |
+| Nineteen Eighty-Four         | 1949 |  77 |
+| Dune                         | 1965 |  61 |
+| A Wizard of Earthsea         | 1968 |  58 |
+| The Left Hand of Darkness    | 1969 |  57 |
+| The Remains of the Day       | 1989 |  37 |
+| Small Island                 | 2004 |  22 |
+| Never Let Me Go              | 2005 |  21 |
+| Wolf Hall                    | 2009 |  17 |
+| The Martian                  | 2011 |  15 |
++------------------------------+------+-----+
+(20 rows)
+
+Core 4
++-----------------+
+| genre           |
++-----------------+
+| Adventure       |
+| Classic         |
+| Crime           |
+| Dystopian       |
+| Fantasy         |
+| Gothic          |
+| Historical      |
+| Literary        |
+| Science Fiction |
++-----------------+
+(9 rows)
+
+Core 5
++------------------------+------+
+| title                  | year |
++------------------------+------+
+| The Martian            | 2011 |
+| Wolf Hall              | 2009 |
+| Never Let Me Go        | 2005 |
+| Small Island           | 2004 |
+| The Remains of the Day | 1989 |
++------------------------+------+
+(5 rows)
+
+Core 6
++-----+--------------+----------+--------------------------+
+| id  | name         | type     | email                    |
++-----+--------------+----------+--------------------------+
+| 101 | Amira Khan   | standard | amira.khan@example.com   |
+| 102 | Ben Taylor   | student  | ben.taylor@example.com   |
+| 109 | Ben Taylor   | standard | ben.taylor2@example.com  |
+| 103 | Chloe Evans  | staff    | chloe.evans@example.com  |
+| 104 | Dev Patel    | student  | dev.patel@example.com    |
+| 105 | Ella Brown   | standard | ella.brown@example.com   |
+| 106 | Femi Adeyemi | standard | femi.adeyemi@example.com |
+| 107 | Grace Wilson | staff    | grace.wilson@example.com |
+| 108 | Harry Jones  | student  | harry.jones@example.com  |
++-----+--------------+----------+--------------------------+
+(9 rows)
+
+Core 7
++-------------------+
+| author            |
++-------------------+
+| Agatha Christie   |
+| Aldous Huxley     |
+| Andrea Levy       |
+| Andy Weir         |
+| Daniel Defoe      |
+| Frank Herbert     |
+| George Orwell     |
+| H. G. Wells       |
+| Hilary Mantel     |
+| J. R. R. Tolkien  |
+| Jane Austen       |
+| Kazuo Ishiguro    |
+| Mary Shelley      |
+| Ursula K. Le Guin |
++-------------------+
+(14 rows)

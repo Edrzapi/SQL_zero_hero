@@ -1,21 +1,23 @@
 -- ============================================================
--- Solutions: Task 03 — Joins
+-- Solutions: Task 03 - Joins
 -- ============================================================
 
 USE training_db;
 
 -- 1.
 SELECT s.session_id, c.title, s.start_date
-FROM sessions s INNER JOIN courses c ON s.course_id = c.course_id;
+FROM sessions s INNER JOIN courses c ON s.course_id = c.course_id
+ORDER BY s.session_id;
 
 -- 2.
 SELECT s.session_id, CONCAT(t.first_name, ' ', t.last_name) AS trainer, s.start_date
-FROM sessions s INNER JOIN trainers t ON s.trainer_id = t.trainer_id;
+FROM sessions s INNER JOIN trainers t ON s.trainer_id = t.trainer_id
+ORDER BY s.session_id;
 
 -- 3.
 SELECT c.course_code, c.title, s.start_date
 FROM courses c LEFT JOIN sessions s ON c.course_id = s.course_id
-ORDER BY c.course_code;
+ORDER BY c.course_code, s.start_date;
 
 -- 4.
 SELECT c.course_code, c.title
@@ -34,7 +36,7 @@ JOIN sessions s ON b.session_id = s.session_id
 JOIN courses c ON s.course_id = c.course_id
 JOIN trainers t ON s.trainer_id = t.trainer_id
 JOIN delegates d ON b.delegate_id = d.delegate_id
-ORDER BY s.start_date;
+ORDER BY s.start_date, delegate;
 
 -- 6.
 SELECT
@@ -52,7 +54,7 @@ JOIN sessions s ON c.course_id = s.course_id
 JOIN bookings b ON s.session_id = b.session_id
 WHERE b.status = 'confirmed'
 GROUP BY c.title
-ORDER BY total_bookings DESC;
+ORDER BY total_bookings DESC, c.title;
 
 -- 8.
 SELECT CONCAT(t.first_name, ' ', t.last_name) AS trainer, COUNT(*) AS sessions

@@ -1,5 +1,5 @@
 -- ============================================================
--- Task 03: Joins — INNER, LEFT, Multi-Table
+-- Task 03: Joins - INNER, LEFT, Multi-Table
 -- ============================================================
 
 USE training_db;

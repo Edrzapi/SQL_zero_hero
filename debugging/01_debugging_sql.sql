@@ -70,7 +70,7 @@ SELECT first_name FROM delegates;
 -- ------------------------------------------------------------
 
 -- Inserting a row with an ID that already exists.
--- Error: Duplicate entry '1' for key 'PRIMARY'
+-- Error: Duplicate entry '1' for key 'trainers.PRIMARY'
 -- Fix: either use a different ID or omit the PK column
 -- and let AUTO_INCREMENT handle it.
 
@@ -87,7 +87,8 @@ SELECT first_name FROM delegates;
 -- ------------------------------------------------------------
 
 -- Inserting 'apples' into a numeric column.
--- Error: Incorrect integer value: 'apples'
+-- Error: Incorrect decimal value: 'apples' for column 'price'
+-- (an INT column says "Incorrect integer value")
 -- Fix: use DESCRIBE to check the expected data type.
 
 -- DESCRIBE courses;
@@ -139,7 +140,7 @@ SELECT * FROM courses WHERE level = 'beginner' ORDER BY price;
 
 -- Wrong:
 -- SELECT course_id FROM sessions s JOIN courses c ON s.course_id = c.course_id;
--- Error (in some contexts): Column 'course_id' in field list is ambiguous
+-- Error: Column 'course_id' in field list is ambiguous
 
 -- Fix: use the alias.
 SELECT s.course_id FROM sessions s JOIN courses c ON s.course_id = c.course_id;

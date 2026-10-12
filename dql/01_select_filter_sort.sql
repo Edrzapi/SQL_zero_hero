@@ -115,14 +115,20 @@ SELECT * FROM courses ORDER BY price DESC;
 -- Multiple sort columns.
 SELECT * FROM delegates ORDER BY company ASC, last_name ASC;
 
+-- Ties: three courses cost 750, and rows that tie on every
+-- ORDER BY column can come back in any order. Add a second
+-- column that is unique (here course_code) when the order of
+-- the tied rows matters, as the LIMIT queries below do.
+
 -- ============================================================
 -- LIMIT: Restricting Row Count
 -- ============================================================
 
 -- First 5 rows.
-SELECT * FROM courses ORDER BY price DESC LIMIT 5;
+SELECT * FROM courses ORDER BY price DESC, course_code LIMIT 5;
 
--- Pagination: skip 5, take 5 (offset, count).
+-- Pagination: skip 5, take 5. MySQL also accepts the short form
+-- LIMIT 5, 5 (offset first, then count).
 SELECT * FROM delegates ORDER BY signup_date LIMIT 5 OFFSET 5;
 
 -- LIMIT is useful for answering "top N" questions.
@@ -135,7 +141,7 @@ SELECT * FROM delegates ORDER BY signup_date LIMIT 5 OFFSET 5;
 SELECT course_code, title, price
 FROM courses
 WHERE level = 'beginner'
-ORDER BY price DESC
+ORDER BY price DESC, course_code
 LIMIT 3;
 
 -- Delegates from Acme Corp who signed up in Q1 2024, alphabetical.

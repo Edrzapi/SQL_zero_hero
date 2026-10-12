@@ -1,0 +1,46 @@
+Stretch 1
++-------------------+-------+
+| author            | books |
++-------------------+-------+
+| Agatha Christie   |     2 |
+| George Orwell     |     2 |
+| H. G. Wells       |     2 |
+| Jane Austen       |     2 |
+| Kazuo Ishiguro    |     2 |
+| Ursula K. Le Guin |     2 |
++-------------------+-------+
+(6 rows)
+
+Stretch 2
++---------+-------+
+| month   | loans |
++---------+-------+
+| 2026-08 |     2 |
+| 2026-09 |     8 |
+| 2026-10 |     2 |
++---------+-------+
+(3 rows)
+
+Stretch 3
++-----------------+-------+---------+
+| genre           | loans | members |
++-----------------+-------+---------+
+| Science Fiction |     4 |       4 |
+| Dystopian       |     3 |       3 |
+| Classic         |     2 |       2 |
+| Adventure       |     1 |       1 |
+| Crime           |     1 |       1 |
+| Gothic          |     1 |       1 |
+| Fantasy         |     0 |       0 |
+| Historical      |     0 |       0 |
+| Literary        |     0 |       0 |
++-----------------+-------+---------+
+(9 rows)
+
+Stretch 4
++-------------+---------------+
+| print_pages | audio_minutes |
++-------------+---------------+
+|        4005 |          3480 |
++-------------+---------------+
+(1 row)
