@@ -1,0 +1,86 @@
+# Checks the Library Manager SQL tasks on every push: each solution must pass the shared checker
+# (tasks/check/check.py) on SQLite (Linux and Windows) and on a real MySQL 8.4 server.
+
+# name: the workflow's name on the Actions tab.
+name: Tasks
+
+# on: the events that start the workflow.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# jobs: the work to do. Each job runs on a fresh machine.
+jobs:
+  sqlite:
+    # strategy.matrix: run the same job once per operating system.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    name: SQLite (${{ matrix.os }})
+    # runs-on: the kind of machine GitHub starts for the job.
+    runs-on: ${{ matrix.os }}
+    # defaults.run.shell: bash on both systems, so one script works everywhere.
+    defaults:
+      run:
+        shell: bash
+    # steps: run in order. "uses" runs a published action, "run" runs shell commands.
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check every task solution
+        run: |
+          fail=0
+          for dir in tasks/S*_*/; do
+            name=$(basename "$dir"); id=${name%%_*}
+            python tasks/check/check.py "$id" -- python tasks/run_sql.py "tasks/$name/solution/core.sql" || fail=1
+            python tasks/check/check.py "${id}_stretch" -- python tasks/run_sql.py "tasks/$name/solution/stretch.sql" || fail=1
+          done
+          exit $fail
+
+  mysql:
+    name: MySQL 8.4
+    runs-on: ubuntu-latest
+    # services: containers that run beside the job. This one is a throwaway MySQL server.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: library
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -plibrary"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # run_mysql.py runs this command to reach the server; MYSQL_PWD gives the client the password.
+      ZTH_MYSQL: mysql -h 127.0.0.1 -P 3306 -uroot
+      MYSQL_PWD: library
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check every task solution on MySQL
+        run: |
+          mysql --version
+          fail=0
+          for dir in tasks/S*_*/; do
+            name=$(basename "$dir"); id=${name%%_*}
+            python tasks/check/check.py "$id" -- python tasks/run_mysql.py "tasks/$name/solution/core.sql" || fail=1
+            python tasks/check/check.py "${id}_stretch" -- python tasks/run_mysql.py "tasks/$name/solution/stretch.sql" || fail=1
+          done
+          exit $fail
