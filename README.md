@@ -1,5 +1,7 @@
 # SQL Zero to Hero
 
+[![Tasks](https://github.com/devfoundry-training/SQL_zero_hero/actions/workflows/tasks.yml/badge.svg)](https://github.com/devfoundry-training/SQL_zero_hero/actions/workflows/tasks.yml)
+
 A structured teaching repository covering SQL from first queries through to window functions, normalisation, and transaction control. Each module is a runnable SQL file with inline commentary. Part of the Zero to Hero course family.
 
 ---
