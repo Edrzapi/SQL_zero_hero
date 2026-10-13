@@ -74,6 +74,17 @@ jobs:
         with:
           python-version: "3.13"
 
+      # The health check can pass while MySQL is still setting itself up on first start, so wait until it
+      # answers a real query over the network.
+      - name: Wait for MySQL
+        run: |
+          for _ in $(seq 60); do
+            $ZTH_MYSQL -e "SELECT 1" >/dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          echo "MySQL did not answer within 2 minutes"
+          exit 1
+
       - name: Check every task solution on MySQL
         run: |
           mysql --version
